@@ -1,0 +1,40 @@
+name: Build EHPK
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Version to publish as a GitHub Release (for example v0.3.0). Leave empty to only build."
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm install -g @evenrealities/evenhub-cli
+      - name: Build web app
+        env:
+          # Optional: add a repository secret named BRIDGE_URL to bake your connection address in.
+          VITE_BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
+        run: npm run build
+      - name: Pack .ehpk
+        run: evenhub pack app.json dist -o media-control.ehpk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media-control-ehpk
+          path: media-control.ehpk
+      - name: Publish release
+        if: ${{ github.event.inputs.release_version != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.inputs.release_version }}
+        run: |
+          gh release create "$VERSION" media-control.ehpk \
+            --title "Media Control ${VERSION}" --generate-notes --target "${GITHUB_SHA}"
