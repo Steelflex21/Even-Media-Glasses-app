@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Control</title>
+    <style>
+      :root {
+        --bg: #f6f7f9; --fg: #1b1f23; --sub: #5c6670; --card: #ffffff; --line: #d0d5db;
+        --accent: #1a73e8; --on: #ffffff; --ok: #188038; --warn: #b06000; --bad: #c5221f;
+        --font: system-ui, -apple-system, "Segoe UI", sans-serif; --r: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root[data-theme="system"] {
+          --bg: #121212; --fg: #ececec; --sub: #9aa0a6; --card: #1e1e1e; --line: #3a3a3a;
+          --accent: #8ab4f8; --on: #0b1220; --ok: #81c995; --warn: #fdd663; --bad: #f28b82;
+        }
+      }
+      :root[data-theme="light"] { color-scheme: light; }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #121212; --fg: #ececec; --sub: #9aa0a6; --card: #1e1e1e; --line: #3a3a3a;
+        --accent: #8ab4f8; --on: #0b1220; --ok: #81c995; --warn: #fdd663; --bad: #f28b82;
+      }
+      :root[data-theme="terminal"] {
+        color-scheme: dark;
+        --bg: #000000; --fg: #33ff33; --sub: #1fa01f; --card: #050505; --line: #1f8f1f;
+        --accent: #33ff33; --on: #000000; --ok: #33ff33; --warn: #ffb000; --bad: #ff4040;
+        --font: ui-monospace, Menlo, Consolas, "Courier New", monospace; --r: 0;
+      }
+      body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; }
+      h1 { font-size: 22px; margin: 4px 0 4px; }
+      p.lead { color: var(--sub); margin: 0 0 14px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; margin-bottom: 12px; }
+      .card h2 { font-size: 17px; margin: 0 0 8px; }
+      ol { margin: 0 0 4px; padding-left: 20px; color: var(--sub); }
+      ol li { margin: 4px 0; }
+      #status { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+      #status[data-level="ok"] { color: var(--ok); }
+      #status[data-level="warn"] { color: var(--warn); }
+      #status[data-level="bad"] { color: var(--bad); }
+      #detail { color: var(--sub); margin: 0; font-size: 14px; }
+      input, select { width: 100%; box-sizing: border-box; padding: 12px; margin: 6px 0 10px; font: inherit; color: var(--fg);
+        background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); }
+      button { width: 100%; padding: 14px; font: inherit; font-weight: 700; color: var(--on); background: var(--accent);
+        border: 1px solid var(--accent); border-radius: var(--r); }
+      :root[data-theme="terminal"] button { color: var(--accent); background: var(--bg); }
+    </style>
+  </head>
+  <body>
+    <h1>Media Control for Even G2</h1>
+    <p class="lead">Music controls and your message notifications on your glasses.</p>
+
+    <div class="card">
+      <p id="status" data-level="warn">Starting...</p>
+      <p id="detail"></p>
+    </div>
+
+    <div class="card">
+      <h2>Connect to the bridge</h2>
+      <ol>
+        <li>Open the <b>Even Media Bridge</b> app on this phone.</li>
+        <li>Tap <b>Copy connection address</b>.</li>
+        <li>Paste it below and tap <b>Save</b>.</li>
+      </ol>
+      <input id="url" type="text" placeholder="ws://127.0.0.1:8765/?token=..." spellcheck="false" autocomplete="off" />
+      <button id="save">Save and connect</button>
+    </div>
+
+    <div class="card">
+      <h2>Appearance</h2>
+      <select id="theme">
+        <option value="system">Follow my phone</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="terminal">Terminal (black and green)</option>
+      </select>
+      <p id="detail2" style="color: var(--sub); margin: 0; font-size: 13px">
+        This changes this settings page. The glasses display is always a single green on black.
+      </p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

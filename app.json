@@ -1,0 +1,16 @@
+{
+  "package_id": "com.example.evenmediacontrol",
+  "name": "Media Control",
+  "version": "0.3.0",
+  "edition": "202601",
+  "min_sdk_version": "0.0.14",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Connects to the Even Media Bridge companion app on this phone (127.0.0.1) to read and control media playback.",
+      "whitelist": ["ws://127.0.0.1:8765", "http://127.0.0.1:8765"]
+    }
+  ],
+  "supported_languages": ["en"]
+}
